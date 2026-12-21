@@ -293,3 +293,153 @@
     setupTerminal();
     setupCvViewer();
     loadGitHub();
+
+/* =====================================================
+   6. EXPERIENCE LAYER — motion, navigation and feedback
+   These enhancements are additive; the Packet Tracer topology stays intact.
+   ===================================================== */
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Remember the visitor's theme choice between page loads.
+  try {
+    var savedTheme = localStorage.getItem('calvin-portfolio-theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+    var themeButton = document.querySelector('#theme');
+    if (themeButton) themeButton.addEventListener('click', function () {
+      var current = document.documentElement.dataset.theme || 'dark';
+      var next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('calvin-portfolio-theme', next); } catch (e) {}
+    });
+  } catch (e) {}
+
+  // Stagger cards into view, rather than revealing every card at once.
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var groups = document.querySelectorAll('.grid, .dash-grid, .skills, .certs, .now');
+    groups.forEach(function (group) {
+      Array.prototype.forEach.call(group.children, function (card, index) {
+        card.classList.add('motion-card');
+        card.style.setProperty('--reveal-delay', Math.min(index * 75, 450) + 'ms');
+      });
+    });
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.motion-card').forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  // Active section tracking gives the navigation a live location indicator.
+  if ('IntersectionObserver' in window) {
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav .links a[href^="#"]'));
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) {
+          var active = link.getAttribute('href') === '#' + entry.target.id;
+          link.classList.toggle('nav-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (section) { sectionObserver.observe(section); });
+  }
+
+  // Give the Packet Tracer links moving data packets without changing its diagram.
+  var networkSvg = document.querySelector('.fig svg');
+  if (networkSvg && !reduceMotion) {
+    var routes = [
+      'M84 80 L186 62 L316 80',
+      'M200 76 L200 127 L150 190',
+      'M200 76 L200 127 L252 188',
+      'M70 94 L70 142 L70 192',
+      'M330 94 L330 142 L330 200'
+    ];
+    var ns = 'http://www.w3.org/2000/svg';
+    routes.forEach(function (route, index) {
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', route);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', 'none');
+      path.setAttribute('id', 'packet-route-' + index);
+      networkSvg.appendChild(path);
+      var packet = document.createElementNS(ns, 'circle');
+      packet.setAttribute('r', index % 2 ? '2.6' : '3.2');
+      packet.setAttribute('class', 'network-packet');
+      var motion = document.createElementNS(ns, 'animateMotion');
+      motion.setAttribute('dur', (3.2 + index * 0.55) + 's');
+      motion.setAttribute('begin', (index * 0.45) + 's');
+      motion.setAttribute('repeatCount', 'indefinite');
+      motion.setAttribute('rotate', 'auto');
+      motion.setAttribute('path', route);
+      packet.appendChild(motion);
+      networkSvg.appendChild(packet);
+    });
+  }
+
+  // Subtle 3D card response on fine-pointer devices only.
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.dash-card, .lab-grid .card, #gh-repos .card').forEach(function (card) {
+      card.addEventListener('pointermove', function (event) {
+        var rect = card.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width - 0.5;
+        var y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty('--tilt-x', (-y * 3.5).toFixed(2) + 'deg');
+        card.style.setProperty('--tilt-y', (x * 4).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+      });
+    });
+  }
+
+  // Make project filtering feel intentional and provide a visible result count.
+  var filterHost = document.querySelector('#filters');
+  var projectHost = document.querySelector('#grid');
+  if (filterHost && projectHost) {
+    var count = document.createElement('span');
+    count.className = 'filter-count';
+    count.setAttribute('aria-live', 'polite');
+    filterHost.appendChild(count);
+    var updateCount = function () {
+      count.textContent = projectHost.children.length + ' projects shown';
+      Array.prototype.forEach.call(projectHost.children, function (card, i) {
+        card.style.setProperty('--reveal-delay', Math.min(i * 55, 330) + 'ms');
+        card.classList.add('motion-card', 'motion-in');
+      });
+    };
+    updateCount();
+    filterHost.addEventListener('click', function () { window.setTimeout(updateCount, 0); });
+  }
+
+  // Add a small live timestamp to the terminal header; no location is requested.
+  var terminalBar = document.querySelector('.sh .bar');
+  if (terminalBar) {
+    var clock = document.createElement('span');
+    clock.className = 'terminal-clock';
+    terminalBar.appendChild(clock);
+    var tickClock = function () {
+      clock.textContent = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
+    };
+    tickClock();
+    window.setInterval(tickClock, 1000);
+  }
+
+  // Keyboard shortcut: / focuses the portfolio terminal when not typing elsewhere.
+  document.addEventListener('keydown', function (event) {
+    var target = event.target;
+    var typing = target && /INPUT|TEXTAREA|SELECT/.test(target.tagName);
+    if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      var terminalInput = document.querySelector('#si');
+      if (terminalInput) terminalInput.focus();
+    }
+  });
+})();
