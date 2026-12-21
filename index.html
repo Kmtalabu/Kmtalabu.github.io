@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calvin Mtalabu — IT, Research &amp; Design</title>
+  <meta name="claude:search" content="Personal portfolio of Calvin Mtalabu, an IT specialist, field research assistant and graphic designer from Malawi. Explore projects across networking, servers, Python, GIS and livelihoods research and community training, plus experience, credentials, writing and a CV. Dark developer-workspace look with a dot-grid background, a Cisco Packet Tracer style network diagram, mint and coral accents and a light paper mode.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+
+  <style>
+    /* ============ 1. THEME TOKENS (dark default, light variant) ============ */
+    :root {
+      --bg:#08111f; --bg2:#0d1a2e; --card:#0e1b30; --line:#223a5e;
+      --tx:#e6eefb; --mut:#8fa6c8; --a:#38e8c6; --b:#ff7a59; --ink:#04120d;
+      --serif:"Fraunces",Georgia,"Times New Roman",serif;
+      --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+      box-sizing:border-box;
+      padding-top:env(safe-area-inset-top,0px);
+      padding-bottom:env(safe-area-inset-bottom,0px);
+    }
+    @media (prefers-color-scheme:light) {
+      :root:not([data-theme="dark"]) { --bg:#f3f5f9; --bg2:#e7ebf3; --card:#ffffff; --line:#cfd7e6; --tx:#10213b; --mut:#52627f; --a:#0b7a68; --b:#d4492a; --ink:#ffffff; }
+    }
+    :root[data-theme="light"] { --bg:#f3f5f9; --bg2:#e7ebf3; --card:#ffffff; --line:#cfd7e6; --tx:#10213b; --mut:#52627f; --a:#0b7a68; --b:#d4492a; --ink:#ffffff; }
+    :root[data-theme="dark"]  { --bg:#08111f; --bg2:#0d1a2e; --card:#0e1b30; --line:#223a5e; --tx:#e6eefb; --mut:#8fa6c8; --a:#38e8c6; --b:#ff7a59; --ink:#04120d; }
+
+    /* ============ 2. BASE ============ */
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:calc(70px + env(safe-area-inset-top,0px)); }
+    body { margin:0; background:var(--bg); color:var(--tx); font:16px/1.65 var(--sans); overflow-x:hidden; }
+    a { color:var(--a); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    button { font:inherit; cursor:pointer; }
+    .wrap { max-width:1060px; margin:0 auto; padding:0 22px; }
+
+    /* Page background: soft colour glows + dot grid (replaces the old contour map) */
+    body::after {
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(700px circle at 12% -5%, color-mix(in srgb,var(--a) 14%,transparent), transparent 60%),
+        radial-gradient(600px circle at 95% 105%, color-mix(in srgb,var(--b) 12%,transparent), transparent 60%),
+        radial-gradient(circle, color-mix(in srgb,var(--line) 70%,transparent) 1px, transparent 1.3px) 0 0 / 26px 26px;
+    }
+    /* Keeps the phone status bar area clean */
+    body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); background:var(--bg); z-index:60; }
+
+    /* ============ 3. NAVIGATION & PROGRESS BAR ============ */
+    .prog { position:fixed; top:env(safe-area-inset-top,0px); left:0; height:3px; width:0; background:linear-gradient(90deg,var(--a),var(--b)); z-index:70; }
+    nav { position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:color-mix(in srgb,var(--bg) 86%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    nav .wrap { display:flex; align-items:center; justify-content:space-between; height:58px; gap:12px; }
+    .logo { font:600 15px var(--mono); color:var(--tx); }
+    .logo b { color:var(--b); }
+    .links { display:flex; gap:18px; overflow-x:auto; scrollbar-width:none; }
+    .links a { color:var(--mut); font-size:14px; white-space:nowrap; }
+    .links a:hover { color:var(--a); text-decoration:none; }
+    .tbtn { background:none; border:1px solid var(--line); color:var(--tx); border-radius:8px; width:36px; height:36px; flex:none; }
+
+    /* ============ 4. HERO ============ */
+    .hero { padding-top:64px; display:grid; grid-template-columns:1.25fr .95fr; gap:36px; align-items:center; }
+    .hi { font:600 13px var(--mono); color:var(--a); }
+    h1 { font:700 clamp(42px,8vw,72px)/1 var(--serif); margin:10px 0 14px; letter-spacing:-2px; }
+    h1 em { font-style:italic; color:var(--b); }
+    .type { font:400 18px var(--mono); min-height:30px; }
+    .type::after { content:"▍"; color:var(--a); animation:blink 1s steps(1) infinite; }
+    .lead { color:var(--mut); max-width:560px; margin:14px 0 22px; }
+    .tri { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .tri span { font:600 12px var(--mono); padding:5px 12px; border-radius:99px; border:1px solid; }
+    .tri .t1 { color:var(--a); border-color:var(--a); }
+    .tri .t2 { color:var(--tx); border-color:var(--mut); }
+    .tri .t3 { color:var(--b); border-color:var(--b); }
+
+    /* Packet Tracer style window */
+    .fig { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.25); }
+    .fig svg { width:100%; height:auto; display:block; }
+    .fig p { margin:0; padding:8px 14px 10px; font:12px var(--mono); color:var(--mut); border-top:1px solid var(--line); }
+    .pt-label { font:9px var(--mono); fill:var(--mut); text-anchor:middle; }
+    .pt-note  { font:8px var(--mono); fill:var(--a); text-anchor:middle; }
+    .pulse { animation:pulse 2.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+
+    /* Stats row, ticker and terminal */
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:46px; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .stat b { display:block; font:700 28px var(--serif); color:var(--a); }
+    .stat span { color:var(--mut); font-size:13px; }
+    .mq { overflow:hidden; border-block:1px solid var(--line); margin-top:40px; padding:12px 0; mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); }
+    .mq div { display:flex; gap:34px; width:max-content; animation:ticker 34s linear infinite; font:600 14px var(--mono); color:var(--mut); }
+    .mq span::before { content:"✦ "; color:var(--b); }
+    .sh { background:#050c16; border:1px solid #223a5e; border-radius:14px; font:13px/1.7 var(--mono); color:#d3e3f8; margin-top:32px; overflow:hidden; }
+    .sh .bar { padding:8px 14px; background:#0d1a2e; color:#8fa6c8; font-size:12px; }
+    .sh .out { padding:14px; max-height:230px; overflow:auto; white-space:pre-wrap; word-break:break-word; }
+    .sh .in { display:flex; border-top:1px solid #223a5e; padding:10px 14px; gap:8px; }
+    .sh input { flex:1; min-width:0; background:none; border:0; color:#38e8c6; font:inherit; outline:none; }
+    .qc { display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 12px; }
+    .qc button { background:none; border:1px solid #223a5e; color:#8fa6c8; border-radius:99px; padding:3px 10px; font:12px var(--mono); }
+    .qc button:hover { color:#38e8c6; border-color:#38e8c6; }
+
+    /* ============ 5. SHARED COMPONENTS ============ */
+    section { padding:78px 0 10px; }
+    h2 { font:700 clamp(28px,5vw,38px)/1.1 var(--serif); margin:0 0 8px; letter-spacing:-.5px; }
+    h2 span { color:var(--a); font:600 13px var(--mono); display:block; margin-bottom:8px; letter-spacing:.5px; }
+    .sub { color:var(--mut); margin:0 0 28px; max-width:640px; }
+    .btn { display:inline-block; padding:11px 20px; border-radius:10px; font-weight:600; border:1px solid var(--a); margin:0 10px 10px 0; }
+    .btn.p { background:var(--a); color:var(--ink); }
+    .btn.p:hover { filter:brightness(1.1); text-decoration:none; }
+    .btn.s { color:var(--a); }
+    .btn.s:hover { background:color-mix(in srgb,var(--a) 12%,transparent); text-decoration:none; }
+    .card { position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    .card::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s; background:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px), color-mix(in srgb,var(--a) 16%,transparent), transparent 60%); }
+    .card:hover::after { opacity:1; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { font:12px var(--mono); padding:4px 10px; border-radius:99px; border:1px solid var(--line); color:var(--mut); }
+    .f { background:none; border:1px solid var(--line); color:var(--mut); padding:6px 14px; border-radius:99px; font:13px var(--mono); }
+    .f.on { background:var(--a); color:var(--ink); border-color:var(--a); }
+    .filters, .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .cl { display:block; margin-top:10px; font:600 12px var(--mono); }
+
+    /* ============ 6. SECTION-SPECIFIC STYLES ============ */
+    .about { display:grid; grid-template-columns:1.4fr 1fr; gap:30px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; }
+    .proj { display:flex; flex-direction:column; gap:10px; transition:transform .2s,border-color .2s; }
+    .proj:hover { transform:translateY(-4px); border-color:var(--a); }
+    .proj h3 { margin:0; font:700 19px var(--serif); }
+    .proj p { margin:0; color:var(--mut); font-size:14.5px; flex:1; }
+    .tag { font:600 11px var(--mono); color:var(--a); letter-spacing:.6px; display:flex; justify-content:space-between; }
+    .tag i { font-style:normal; color:var(--mut); }
+    .proj.r .tag { color:var(--b); }
+    .tl { border-left:2px solid var(--line); margin-left:6px; padding-left:24px; }
+    .ti { position:relative; margin-bottom:24px; }
+    .ti::before { content:""; position:absolute; left:-31px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--b); box-shadow:0 0 0 4px var(--bg); }
+    .ti h3 { margin:0; font:700 19px var(--serif); }
+    .ti .w { font:12.5px var(--mono); color:var(--a); }
+    .ti .o { color:var(--mut); font-size:14px; }
+    .ti ul { margin:8px 0 0; padding-left:18px; color:var(--mut); }
+    .ti li { margin-bottom:4px; }
+    .note { margin:10px 0 0; padding:10px 14px; border-left:3px solid var(--b); background:color-mix(in srgb,var(--b) 8%,transparent); border-radius:0 8px 8px 0; color:var(--mut); font-size:14px; }
+    .skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .skills h3, .cv h3 { margin:0 0 12px; font:600 13px var(--mono); color:var(--a); letter-spacing:.5px; }
+    .certs { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+    .certs b { display:block; line-height:1.3; }
+    .certs span { font:12px var(--mono); color:var(--mut); }
+    .certs em { font:600 11px var(--mono); color:var(--b); font-style:normal; display:block; margin-bottom:6px; }
+    .now { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .now b { color:var(--b); font:600 12px var(--mono); display:block; margin-bottom:6px; }
+    .cv { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .cv ul { margin:0; padding-left:18px; color:var(--mut); }
+    .cv li { margin-bottom:6px; }
+    .cv li b { color:var(--tx); }
+    .contact { text-align:center; padding:36px 22px; }
+    footer { padding:34px 0 40px; text-align:center; color:var(--mut); font:13px var(--mono); }
+
+    /* ============ 7. ANIMATION ============ */
+    .rv { opacity:0; transform:translateY(18px); transition:.6s; }
+    .rv.in { opacity:1; transform:none; }
+    .dash { stroke-dasharray:5 5; animation:dash 6s linear infinite; }
+    @keyframes blink  { 50% { opacity:0; } }
+    @keyframes pulse  { 50% { transform:scale(1.6); opacity:.5; } }
+    @keyframes ticker { to { transform:translateX(-50%); } }
+    @keyframes dash   { to { stroke-dashoffset:-40; } }
+
+    /* ============ 8. RESPONSIVE, MOTION & PRINT ============ */
+    @media (max-width:780px) {
+      .hero, .about, .cv { grid-template-columns:1fr; }
+      .stats { grid-template-columns:1fr 1fr; }
+      .links { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      * { animation:none !important; transition:none !important; }
+      html { scroll-behavior:auto; }
+      .rv { opacity:1; transform:none; }
+    }
+    @media print {
+      nav, .fig, .tbtn, .filters, .tabs, footer, #contact, #projects, #now, .mq, .sh, .prog { display:none !important; }
+      body::before, body::after { display:none; }
+      section { padding:20px 0; }
+      :root { --bg:#fff; --card:#fff; --tx:#000; --mut:#333; --line:#ccc; --a:#0b5a4c; --b:#a03418; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="prog" id="prog"></div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#top">calvin<b>/</b>mtalabu</a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certs">Credentials</a>
+        <a href="#blog">Blog</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="tbtn" id="theme" aria-label="Toggle light and dark theme">◐</button>
+    </div>
+  </nav>
+
+  <main class="wrap" id="top">
+
+    <!-- ===================== HERO ===================== -->
+    <div class="hero">
+      <div>
+        <div class="hi">// field notes from an IT mind</div>
+        <h1>Calvin <em>Mtalabu</em></h1>
+        <div class="type" id="type"></div>
+        <p class="lead">I connect networks, field data and design. From configuring servers to surveying farms for land restoration and livelihoods, I turn information into things people can use.</p>
+        <div class="tri">
+          <span class="t1">IT &amp; SYSTEMS</span>
+          <span class="t2">RESEARCH &amp; GIS</span>
+          <span class="t3">DESIGN &amp; COMMS</span>
+        </div>
+        <a class="btn p" href="#projects">See my work</a>
+        <a class="btn s" href="#cv">Read my CV</a>
+      </div>
+
+      <!-- Cisco Packet Tracer style topology -->
+      <div class="fig">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Network diagram in the style of Cisco Packet Tracer: three routers, switches, PCs, a server and a wireless laptop">
+          <defs>
+            <g id="router"><circle r="14" fill="var(--bg2)" stroke="var(--a)" stroke-width="2"/><path d="M-8 0H8M-4-4L-8 0L-4 4M4-4L8 0L4 4M0-8V8" fill="none" stroke="var(--a)" stroke-width="1.5"/></g>
+            <g id="switch"><rect x="-16" y="-8" width="32" height="16" rx="3" fill="var(--bg2)" stroke="var(--a)" stroke-width="2"/><path d="M-9 0H9M-5-3L-9 0L-5 3M5-3L9 0L5 3" fill="none" stroke="var(--a)" stroke-width="1.3"/></g>
+            <g id="pc"><rect x="-11" y="-9" width="22" height="14" rx="2" fill="var(--bg2)" stroke="var(--tx)" stroke-width="1.6"/><path d="M-6 9H6M0 5V9" stroke="var(--tx)" stroke-width="1.6"/></g>
+            <g id="server"><rect x="-8" y="-13" width="16" height="26" rx="2" fill="var(--bg2)" stroke="var(--b)" stroke-width="1.8"/><path d="M-4-6H4M-4 0H4M-4 6H4" stroke="var(--b)" stroke-width="1.4"/></g>
+            <g id="ap"><rect x="-10" y="-4" width="20" height="8" rx="2" fill="var(--bg2)" stroke="var(--a)" stroke-width="1.8"/><path d="M-6-8Q0-13 6-8M-10-12Q0-20 10-12" fill="none" stroke="var(--a)" stroke-width="1.2"/></g>
+          </defs>
+
+          <!-- Window frame: title bar, canvas and device palette -->
+          <rect width="400" height="300" fill="var(--bg2)"/>
+          <rect width="400" height="22" fill="var(--line)"/>
+          <circle cx="12" cy="11" r="3.5" fill="var(--b)"/><circle cx="24" cy="11" r="3.5" fill="var(--a)"/>
+          <text x="200" y="15" class="pt-label" style="fill:var(--tx)">Cisco Packet Tracer — Logical</text>
+          <rect y="262" width="400" height="38" fill="var(--card)"/>
+          <path d="M0 262H400" stroke="var(--line)"/>
+
+          <!-- Links -->
+          <g stroke="var(--mut)" stroke-width="1.6" fill="none">
+            <path d="M84 80L186 62M214 62L316 80"/>
+            <path d="M200 76V127M184 135L150 190M216 135L252 188"/>
+            <path d="M70 94V142M70 158V192"/>
+            <path d="M330 94V142"/>
+          </g>
+          <path class="dash" d="M330 158L330 200" stroke="var(--a)" stroke-width="1.4" fill="none"/>
+          <g fill="#3ddc84"><circle class="pulse" cx="200" cy="100" r="2.6"/><circle class="pulse" cx="70" cy="120" r="2.6"/><circle class="pulse" cx="150" cy="165" r="2.6"/><circle class="pulse" cx="252" cy="165" r="2.6"/></g>
+          <text x="135" y="64" class="pt-note">OSPF</text><text x="265" y="64" class="pt-note">OSPF</text>
+
+          <!-- Devices -->
+          <use href="#router" x="70"  y="80"/><text x="70"  y="108" class="pt-label">R2</text>
+          <use href="#router" x="200" y="62"/><text x="200" y="40"  class="pt-label">R1 · HQ</text>
+          <use href="#router" x="330" y="80"/><text x="330" y="108" class="pt-label">R3</text>
+          <use href="#switch" x="200" y="135"/><text x="200" y="154" class="pt-label">SW1</text>
+          <use href="#switch" x="70"  y="150"/><text x="70"  y="170" class="pt-label">SW2</text>
+          <use href="#ap"     x="330" y="150"/><text x="330" y="170" class="pt-label">AP</text>
+          <use href="#pc"     x="145" y="205"/><text x="145" y="228" class="pt-label">PC1 · VLAN 10</text>
+          <use href="#server" x="255" y="203"/><text x="248" y="230" class="pt-label">DNS · DHCP · RADIUS</text>
+          <use href="#pc"     x="70"  y="205"/><text x="70"  y="228" class="pt-label">PC2</text>
+          <use href="#pc"     x="330" y="212"/><text x="330" y="235" class="pt-label">Wi-Fi laptop</text>
+
+          <!-- Device palette -->
+          <use href="#router" x="40"  y="281" transform="translate(-40 -281) scale(.6) translate(66 468)"/>
+          <use href="#switch" transform="translate(100 281) scale(.6)"/>
+          <use href="#pc"     x="160" y="281" transform="translate(-160 -281) scale(.6) translate(266 468)"/>
+          <use href="#server" transform="translate(220 281) scale(.6)"/>
+          <use href="#ap"     x="280" y="281" transform="translate(-280 -281) scale(.6) translate(466 468)"/>
+          <text x="352" y="285" class="pt-note">Realtime</text>
+        </svg>
+        <p>FIG. 1 — a Packet Tracer style view of my enterprise network capstone</p>
+      </div>
+    </div>
+
+    <!-- Highlights, tools ticker and interactive terminal -->
+    <div class="stats">
+      <div class="stat"><b data-n="11">0</b><span>projects documented</span></div>
+      <div class="stat"><b>GIS</b><span>field mapping with ArcGIS Field Maps</span></div>
+      <div class="stat"><b data-n="13" data-p="~">0</b><span>learners trained in digital skills</span></div>
+      <div class="stat"><b>Daily</b><span>learning routine</span></div>
+    </div>
+    <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+    <div class="sh">
+      <div class="bar">calvin@portfolio — try me (type a command or tap one)</div>
+      <div class="out" id="so">Welcome. Type help to see what I can show you.</div>
+      <div class="in">
+        <span style="color:#ff7a59">$</span>
+        <input id="si" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="help">
+      </div>
+      <div class="qc" id="qc"></div>
+    </div>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="rv">
+      <h2><span>01 / abstract</span>The person behind the data</h2>
+      <div class="about">
+        <div>
+          <p>I started in graphic design, communications and digital content, then grew into IT, systems and research. Today I work as a <b>Temporary Research Assistant with World Vision Malawi</b> on the Restore Africa (RESAF) project and livelihoods surveys, and I study <b>BSc Information Technology</b> at Ensign College.</p>
+          <p>I’ve also served as a research intern, an online volunteer with <b>United Nations Volunteers</b>, and an Aspire Leaders Program fellow. I mentor young researchers at <b>StemX</b>, care deeply about youth empowerment, and share my learning openly on LinkedIn, in a plain and human voice.</p>
+        </div>
+        <div class="card">
+          <div class="tag" style="margin-bottom:10px">EDUCATION</div>
+          <p style="margin:0 0 10px"><b>BSc Information Technology</b><br><span style="color:var(--mut)">Ensign College · expected July 2027</span></p>
+          <p style="margin:0 0 10px"><b>Diploma in Social Work</b><br><span style="color:var(--mut)">DMI St John the Baptist University · May 2025</span></p>
+          <p style="margin:0"><b>MSCE</b> <span style="color:var(--mut)">· 6 credits</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" class="rv">
+      <h2><span>02 / results</span>Projects &amp; case studies</h2>
+      <p class="sub">Servers, networks, code, field research and community work. Filter by theme.</p>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience" class="rv">
+      <h2><span>03 / field log</span>Experience</h2>
+      <p class="sub">Professional roles, plus the personal side that shapes how I work.</p>
+      <div class="tabs" id="tabs">
+        <button class="f on" data-t="pro">Professional</button>
+        <button class="f" data-t="per">Personal</button>
+      </div>
+      <div class="tl" id="tl"></div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="rv">
+      <h2><span>04 / instruments</span>Skills &amp; tools</h2>
+      <p class="sub">Technical, analytical and human skills that work together.</p>
+      <div class="skills" id="sk"></div>
+    </section>
+
+    <!-- ===================== CREDENTIALS ===================== -->
+    <section id="certs" class="rv">
+      <h2><span>05 / evidence</span>Credentials</h2>
+      <p class="sub">Certifications, programs and recognition.</p>
+      <div class="certs" id="cc"></div>
+    </section>
+
+    <!-- ===================== BLOG ===================== -->
+    <section id="blog" class="rv">
+      <h2><span>06 / notes</span>Writing &amp; reflections</h2>
+      <p class="sub">Short notes on what I learn, in plain language. Full posts live on LinkedIn.</p>
+      <div class="grid" id="bl"></div>
+      <p style="margin-top:20px"><a class="btn s" id="blin" href="#blog" rel="noopener">Follow my writing on LinkedIn</a></p>
+    </section>
+
+    <!-- ===================== NOW ===================== -->
+    <section id="now" class="rv">
+      <h2><span>07 / now</span>What I’m up to</h2>
+      <p class="sub">A living snapshot.</p>
+      <div class="now">
+        <div class="card"><b>IN THE FIELD</b>Supporting RESAF with farm surveys and validated geospatial data, and running BSL implementation surveys.</div>
+        <div class="card"><b>BUILDING</b>An Active Directory environment on an AWS Windows Server VM, shown step by step on video.</div>
+        <div class="card"><b>MENTORING</b>Guiding a young researcher at StemX through their paper.</div>
+        <div class="card"><b>LEARNING</b>A daily rhythm across IT fundamentals, Excel, Python and LinkedIn Learning.</div>
+      </div>
+    </section>
+
+    <!-- ===================== CV ===================== -->
+    <section id="cv" class="rv">
+      <h2><span>08 / cv</span>Résumé at a glance</h2>
+      <p class="sub">IT Specialist · Research Assistant · Graphic Designer. To save a PDF, use this page’s Export → PDF option.</p>
+      <div class="cv">
+        <div class="card">
+          <h3>EXPERIENCE</h3>
+          <ul>
+            <li><b>Temporary Research Assistant</b>, World Vision Malawi (Dec 2025 – Present)</li>
+            <li><b>Research Intern</b>, Sustainability News Africa (Dec 2025 – Jul 2026)</li>
+            <li><b>Research Mentor</b>, StemX</li>
+            <li><b>Fellow</b>, Aspire Leaders Program (May – Aug 2025)</li>
+            <li><b>Online Volunteer</b>, United Nations Volunteers</li>
+            <li>Earlier: St Mary’s Community Hospital, Ministry of Gender</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>EDUCATION &amp; CERTIFICATIONS</h3>
+          <ul>
+            <li><b>BSc IT</b>, Ensign College (exp. Jul 2027)</li>
+            <li><b>Diploma in Social Work</b>, May 2025</li>
+            <li><b>MSCE</b>, 6 credits</li>
+            <li>Cisco: Networking Basics; Networking Devices and Initial Configuration</li>
+            <li>Coursera: WordPress web development (Apr 2025)</li>
+            <li>Code in Place 2026, Stanford (Python)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="rv">
+      <div class="card contact">
+        <h2>Let’s collaborate</h2>
+        <p class="sub" style="margin:0 auto 20px">Open to opportunities in IT, research and design, and to conversations about tech for youth.</p>
+        <div id="ct"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> Calvin Mtalabu · made in Malawi</footer>
+
+  <script>
+    /* =====================================================
+       1. CONFIGURATION: edit contact details here
+       ===================================================== */
+    var CONFIG = {
+      email: "calvinmtalabu@outlook.com",
+      linkedin: "https://www.linkedin.com/in/kelvin-mtalabu/"
+    };
+
+    /* =====================================================
+       2. CONTENT DATA: edit text here, the page updates itself
+       ===================================================== */
+    var PROJECTS = [
+      { n:"RESAF Field Research", c:"Research", d:"Field surveys on smallholder farms to confirm tree establishment, with environmental data mapped and validated in ArcGIS Field Maps.", s:["ArcGIS Field Maps","Surveys","Climate"] },
+      { n:"BSL Implementation Surveys", c:"Research", d:"Surveys supporting World Vision’s Building Secure Livelihoods program, which helps rural families build resilient, profitable and sustainable livelihoods that protect children’s well-being.", s:["Surveys","Livelihoods","Malawi"] },
+      { n:"CyberAware", c:"Code", d:"A cybersecurity awareness quiz platform built in Python as my Code in Place final project, with clean decomposition.", s:["Python","Security"] },
+      { n:"Enterprise Network Capstone", c:"IT & Networks", d:"A multi-site enterprise network in Cisco Packet Tracer with OSPF, VLANs, DHCP, DNS, RADIUS and wireless, debugged through CLI diagnostics.", s:["Cisco","OSPF","VLAN"] },
+      { n:"Active Directory for a Student Success Center", c:"IT & Networks", d:"Designed and deployed the ensignsuccess.corp domain on a Windows Server 2025 VM in AWS: OUs, groups, folder permissions and GPOs.", s:["AD","AWS","GPO"] },
+      { n:"Cloud Server Administration Series", c:"IT & Networks", d:"A weekly video series on Windows Server: ports 445 and 53, DHCP Client and DNS services, firewall rules and scheduled tasks.", s:["Windows Server","Firewall"] },
+      { n:"Computer Basics Training", c:"Community", d:"Taught about 13 professionals over roughly 15 hours. I rebuilt my lesson plan when I learned some had never used a mouse.", s:["Teaching","Digital skills"] },
+      { n:"DMAP Meeting Report", c:"Research", d:"A report on the Digital Malawi Acceleration Project consultation in Machinga, covering school connectivity plans and community risks.", s:["Reporting","Policy"] },
+      { n:"PathForge Youth", c:"Community", d:"A nonprofit concept for youth skill-building, mentorship and micro-enterprise, with planning materials developed.", s:["Nonprofit","Youth"] },
+      { n:"Remote Access Technologies", c:"IT & Networks", d:"An executive summary on remote access with Chrome Remote Desktop, including a OneDrive workaround for moving files.", s:["Remote access","Docs"] },
+      { n:"The Computer of My Dreams", c:"IT & Networks", d:"A no-budget spec for an i9-14900K and RTX 5090 build with full parts list, cooling and peripherals, written up as a report.", s:["PC build","Research"] }
+    ];
+
+    // Each entry: [organisation, role line, overview, bullet list, optional highlighted note]
+    var EXPERIENCE = {
+      pro: [
+        ["World Vision Malawi", "Temporary Research Assistant · Contract · On-site · Dec 2025 – Present",
+          "Restore Africa (RESAF) project: land restoration and climate resilience, plus livelihoods research.",
+          ["Conducted field surveys to confirm successful tree establishment on smallholder farms",
+           "Carried out BSL (Building Secure Livelihoods) implementation surveys",
+           "Mapped and validated geospatial and environmental data with ArcGIS Field Maps to strengthen monitoring",
+           "Worked with a team promoting sustainable agriculture and environmental stewardship"],
+          "About BSL: World Vision’s Building Secure Livelihoods program is a livelihoods model designed to help rural families, especially smallholder farmers, build resilient, profitable and sustainable livelihoods that protect children’s well-being. In Malawi, where many households depend on agriculture and face climate and economic shocks, BSL aligns closely with local needs and World Vision’s ongoing livelihoods work."],
+        ["Sustainability News Africa", "Research Intern · Internship · Remote · Dec 2025 – Jul 2026",
+          "Played a pivotal role in sourcing and curating credible sustainability news for the organisation’s official website.",
+          ["Verified content accuracy and organised news by topic, supporting high-quality reporting",
+           "Monitored emerging trends in sustainability and climate action so content stayed relevant and impactful"]],
+        ["StemX", "Research Mentor", "Helping young students produce strong research papers.", []],
+        ["Aspire Institute", "Participant, ALP Fellow · Remote · May – Aug 2025",
+          "Aspire Leaders Program: academic enrichment, mentorship and professional development for underserved youth, building leadership skills in a global setting.", []],
+        ["United Nations Volunteers", "Online Volunteer · Graphic design & communications",
+          "Recognised with a Certificate of Appreciation for the Kwimbo National Arts Festival 2025.", []],
+        ["St Mary’s Community Hospital · Ministry of Gender", "Earlier roles",
+          "Early experience of how institutions serve communities.", []]
+      ],
+      per: [
+        ["Computer Basics Training", "Service project", "Teaching digital confidence, and learning that the skills gap is often hidden behind pride.", []],
+        ["Learning in public", "Ongoing", "I share my learning journey on LinkedIn, including a series on Code in Place.", []],
+        ["PathForge Youth", "Idea in progress", "Planning a way to help young people turn skills into income.", []],
+        ["Daily learning routine", "Habit", "A structured schedule across IT, Excel, LinkedIn Learning and Python.", []],
+        ["Community voice", "Machinga, Dec 2026", "Attended and reported on a district consultation about digital infrastructure.", []]
+      ]
+    };
+
+    var SKILLS = {
+      "IT & Systems": ["Networking (OSPF, VLAN, DHCP, DNS)", "Windows Server & Active Directory", "AWS basics", "Python", "WordPress & web design", "Troubleshooting"],
+      "Research & GIS": ["Field surveys", "ArcGIS Field Maps", "Geospatial data validation", "Livelihoods research (BSL)", "Report writing", "Mentoring researchers"],
+      "Design & People": ["Graphic design", "Digital content", "Communications", "Training & teaching", "Teamwork", "Youth empowerment"]
+    };
+
+    // Each entry: [issuer, title, note, verification link]
+    var CREDENTIALS = [
+      ["Cisco", "Networking Devices and Initial Configuration", "", "https://www.credly.com/badges/29d8ee5f-7171-4532-b14a-007661cd2a6a/linked_in_profile"],
+      ["Cisco", "Networking Basics", "", "https://co-curricular-events.uopeople.edu/credentials/9ffe1d8b-0d6a-44fe-852f-26e1420b9abe"],
+      ["LinkedIn Learning", "LinkedIn Learning certificate", "Skills: Tech Career Skills, Computer Networking", "https://www.linkedin.com/learning/certificates/dc4806b335c43e905d5be8819346d1afc6e48b715761e0b8aaa671c1de05d497"],
+      ["Coursera · Apr 2025", "WordPress web development", "Skills: web design, web analytics", "https://www.coursera.org/account/accomplishments/verify/DC0ZO6VGYQR7"],
+      ["United Nations Volunteers · Sep 2025", "Certificate of Appreciation, Online Volunteer", "Kwimbo National Arts Festival 2025", ""],
+      ["United Latino Students Association · Aug 2025", "Webinar: Inclusive Communication for Careers in Healthcare", "Bridging differences through dialogue", "https://co-curricular-events.uopeople.edu/credentials/c22c3ced-8c64-4391-9c12-9efce7280f7e"],
+      ["Aspire Institute · 2025", "Aspire Leaders Program Fellow", "May – Aug 2025", ""]
+    ];
+
+    // Add "u" (link to the full LinkedIn post) when you have it
+    var BLOG = [
+      { t:"The skills gap nobody admits to", g:"Teaching", r:"Computer Basics Training", u:"",
+        x:"I planned to teach spreadsheets. Instead I met degree holders and senior professionals who never had formal training on everyday tools and hid it for fear of looking incompetent. Some had never used a mouse, so I rebuilt my lesson plan. Teaching everyone at one pace failed too, because people learn at very different speeds. Then something surprising happened: many became keen to learn more." },
+      { t:"Learning Python in public", g:"Code", r:"Code in Place", u:"",
+        x:"Stanford’s free Code in Place course began with Karel the Robot, while loops and if statements, and ended with CyberAware, a cybersecurity quiz platform I built myself. Sharing each step on LinkedIn kept me consistent and honest about what I did not yet understand." },
+      { t:"What I heard in Machinga about Digital Malawi", g:"Research", r:"DMAP consultation", u:"",
+        x:"On 1 December 2026 I joined a district consultation on the proposed Digital Malawi Acceleration Project, expected to reach about 50 primary and 27 secondary schools in Machinga. People were asked to shape the environmental and social plan. Concerns included radiation, noise, land degradation, waste, and making sure marginalised people are not left out." }
+    ];
+
+    var TICKER = ["Cisco Packet Tracer", "Windows Server", "Active Directory", "AWS", "Python", "ArcGIS Field Maps", "WordPress", "Graphic design", "Field research", "Livelihoods surveys", "Mentoring", "Report writing"];
+    var ROLES  = ["IT Specialist", "Research Assistant", "Web Developer", "Graphic Designer"];
+
+    /* =====================================================
+       3. RENDERING: builds each section from the data above
+       ===================================================== */
+    var $ = function (sel) { return document.querySelector(sel); };
+    var tagList = function (items) { return items.map(function (t) { return '<span class="chip">' + t + '</span>'; }).join(""); };
+    var selectButton = function (group, btn) {
+      group.querySelectorAll(".f").forEach(function (x) { x.classList.remove("on"); });
+      btn.classList.add("on");
+    };
+
+    function renderProjects(filter) {
+      var n = 0;
+      $("#grid").innerHTML = PROJECTS
+        .filter(function (p) { return filter === "All" || p.c === filter; })
+        .map(function (p) {
+          n++;
+          return '<div class="card proj' + (p.c === "Research" ? ' r' : '') + '">' +
+            '<div class="tag"><span>' + p.c.toUpperCase() + '</span><i>FIG. ' + n + '</i></div>' +
+            '<h3>' + p.n + '</h3><p>' + p.d + '</p><div class="chips">' + tagList(p.s) + '</div></div>';
+        }).join("");
+    }
+
+    function renderExperience(kind) {
+      $("#tl").innerHTML = EXPERIENCE[kind].map(function (r) {
+        var bullets = r[3].length ? '<ul>' + r[3].map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : '';
+        var note = r[4] ? '<p class="note">' + r[4] + '</p>' : '';
+        return '<div class="ti"><h3>' + r[0] + '</h3><div class="w">' + r[1] + '</div><div class="o">' + r[2] + '</div>' + bullets + note + '</div>';
+      }).join("");
+    }
+
+    function renderStaticSections() {
+      var cats = ["All"].concat(PROJECTS.map(function (p) { return p.c; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
+      $("#filters").innerHTML = cats.map(function (c, i) { return '<button class="f' + (i ? '' : ' on') + '" data-c="' + c + '">' + c + '</button>'; }).join("");
+
+      $("#sk").innerHTML = Object.keys(SKILLS).map(function (k) {
+        return '<div class="card"><h3>' + k.replace(/&/g, "&amp;").toUpperCase() + '</h3><div class="chips">' + tagList(SKILLS[k].map(function (s) { return s.replace(/&/g, "&amp;"); })) + '</div></div>';
+      }).join("");
+
+      $("#cc").innerHTML = CREDENTIALS.map(function (c) {
+        var link = c[3] ? '<a class="cl" href="' + c[3] + '" target="_blank" rel="noopener">Verify credential ↗</a>' : '';
+        return '<div class="card"><em>' + c[0] + '</em><b>' + c[1] + '</b><span>' + c[2] + '</span>' + link + '</div>';
+      }).join("");
+
+      $("#bl").innerHTML = BLOG.map(function (p) {
+        var link = p.u ? '<a class="cl" href="' + p.u + '" target="_blank" rel="noopener">Read the full post ↗</a>' : '';
+        return '<div class="card proj"><div class="tag"><span>' + p.g.toUpperCase() + '</span><i>' + p.r + '</i></div><h3>' + p.t + '</h3><p>' + p.x + '</p>' + link + '</div>';
+      }).join("");
+
+      $("#mq").innerHTML = TICKER.concat(TICKER).map(function (w) { return '<span>' + w + '</span>'; }).join("");
+
+      var contact = "";
+      if (CONFIG.email)    contact += '<a class="btn p" href="mailto:' + CONFIG.email + '">Email me</a>';
+      if (CONFIG.linkedin) contact += '<a class="btn s" href="' + CONFIG.linkedin + '" rel="noopener">LinkedIn</a>';
+      $("#ct").innerHTML = contact;
+
+      if (CONFIG.linkedin) $("#blin").href = CONFIG.linkedin; else $("#blin").style.display = "none";
+      $("#yr").textContent = new Date().getFullYear();
+    }
+
+    /* =====================================================
+       4. INTERACTIONS: filters, tabs, theme, typing, effects
+       ===================================================== */
+    function setupControls() {
+      $("#filters").onclick = function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        selectButton(this, b); renderProjects(b.dataset.c);
+      };
+      $("#tabs").onclick = function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        selectButton(this, b); renderExperience(b.dataset.t);
+      };
+      $("#theme").onclick = function () {
+        var root = document.documentElement;
+        var isDark = root.dataset.theme ? root.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
+        root.dataset.theme = isDark ? "light" : "dark";
+      };
+    }
+
+    function setupTyping() {
+      var el = $("#type"), role = 0, chars = 0, deleting = false;
+      (function tick() {
+        var word = ROLES[role];
+        chars += deleting ? -1 : 1;
+        el.textContent = word.slice(0, chars);
+        var delay = deleting ? 40 : 80;
+        if (!deleting && chars === word.length) { deleting = true; delay = 1400; }
+        else if (deleting && chars === 0) { deleting = false; role = (role + 1) % ROLES.length; delay = 300; }
+        setTimeout(tick, delay);
+      })();
+    }
+
+    function setupEffects() {
+      // Count-up numbers
+      document.querySelectorAll("[data-n]").forEach(function (el) {
+        var target = +el.dataset.n, prefix = el.dataset.p || "", start = null;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = prefix + target; return; }
+        (function step(t) {
+          start = start || t;
+          var k = Math.min((t - start) / 1200, 1);
+          el.textContent = prefix + Math.round(target * k);
+          if (k < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+
+      // Spotlight glow that follows the cursor on cards
+      document.addEventListener("pointermove", function (e) {
+        var card = e.target.closest && e.target.closest(".card");
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+
+      // Scroll progress bar
+      addEventListener("scroll", function () {
+        var d = document.documentElement;
+        $("#prog").style.width = (d.scrollTop / Math.max(1, d.scrollHeight - d.clientHeight) * 100) + "%";
+      }, { passive: true });
+
+      // Fade sections in as they appear
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); });
+      }, { threshold: .08 });
+      document.querySelectorAll(".rv").forEach(function (n) { io.observe(n); });
+    }
+
+    function setupTerminal() {
+      var out = $("#so"), input = $("#si");
+      var plain = function (s) { return String(s).replace(/&amp;/g, "&"); };
+      var COMMANDS = {
+        help:        function () { return "Commands: about, projects, skills, experience, credentials, blog, contact, theme, clear"; },
+        whoami:      function () { return "calvin: IT specialist, research assistant, designer"; },
+        about:       function () { return "Research Assistant at World Vision Malawi (RESAF and BSL surveys). BSc IT student at Ensign College. I mentor young researchers and learn in public."; },
+        projects:    function () { return PROJECTS.map(function (p, i) { return (i + 1) + ". " + p.n + " [" + p.c + "]"; }).join("\n"); },
+        skills:      function () { return Object.keys(SKILLS).map(function (k) { return k + ": " + SKILLS[k].join(", "); }).join("\n"); },
+        experience:  function () { return EXPERIENCE.pro.map(function (r) { return plain(r[0]) + " — " + plain(r[1]); }).join("\n"); },
+        credentials: function () { return CREDENTIALS.map(function (c) { return c[1] + " (" + c[0] + ")"; }).join("\n"); },
+        blog:        function () { return BLOG.map(function (p) { return "• " + p.t; }).join("\n"); },
+        contact:     function () { return CONFIG.email || CONFIG.linkedin || "Contact details coming soon."; },
+        theme:       function () { $("#theme").click(); return "Theme switched."; }
+      };
+      function run(cmd) {
+        cmd = cmd.trim().toLowerCase();
+        if (!cmd) return;
+        if (cmd === "clear") { out.textContent = ""; return; }
+        out.textContent += "\n$ " + cmd + "\n" + (COMMANDS[cmd] ? COMMANDS[cmd]() : "command not found: " + cmd + ". Try help.");
+        out.scrollTop = out.scrollHeight;
+      }
+      input.onkeydown = function (e) { if (e.key === "Enter") { run(input.value); input.value = ""; } };
+      $("#qc").innerHTML = ["help", "about", "projects", "skills", "credentials", "blog", "theme"]
+        .map(function (c) { return '<button data-c="' + c + '">' + c + '</button>'; }).join("");
+      $("#qc").onclick = function (e) { var b = e.target.closest("button"); if (b) run(b.dataset.c); };
+    }
+
+    /* =====================================================
+       5. START
+       ===================================================== */
+    renderStaticSections();
+    renderProjects("All");
+    renderExperience("pro");
+    setupControls();
+    setupTyping();
+    setupEffects();
+    setupTerminal();
+  </script>
+</body>
+</html>
